@@ -2,8 +2,8 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PULSE DUEL — リズム弾幕バトル</title>
-<meta name="description" content="音楽に合わせて弾幕をかわせ。ギリギリで4発避けると相手に反撃できる、全5曲のリズム弾幕バトル。キーボード・タッチ操作対応。">
+<title>PULSE DUEL — 3Dリズム弾幕バトル</title>
+<meta name="description" content="音楽に合わせて弾幕をかわせ。ギリギリで4回避けると相手に反撃できる、全5曲の3Dリズム弾幕バトル。キーボード・タッチ操作対応。">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 50%,#08233888,transparent 52%),radial-gradient(ellipse at 90% 50%,#33112880,transparent 52%),#070915;color:#eef5ff;font-family:Arial,"Yu Gothic UI",sans-serif;min-height:100svh;display:grid;place-items:center;user-select:none}
 main{width:min(1160px,94vw,140svh);padding:16px 0;--a:#49f6ff;--b:#ff5195}
@@ -13,7 +13,7 @@ h1,h2{margin:0;font-family:"Arial Black",Impact,sans-serif;font-style:italic;let
 .track{gap:13px;font:bold 14px Arial;letter-spacing:2px}.track small{display:block;font:12px monospace;color:#a9b4ce;letter-spacing:1px;margin-top:4px}
 .tools{gap:10px}button{background:#121729;border:1px solid #313850;color:white;cursor:pointer;font:bold 15px Arial;border-radius:8px;padding:0 12px;height:42px;display:flex;align-items:center;justify-content:center;gap:8px}button:hover{filter:brightness(1.25);border-color:white}button:focus-visible{outline:3px solid #ffd05c}svg{width:20px;fill:currentColor}
 section{position:relative;gap:3.6%}article{width:48.2%;color:var(--a)}article+article{color:var(--b)}.row{padding:0 1% 2%}h2{font-size:clamp(18px,2.2vw,31px)}.life{font-size:clamp(18px,2.3vw,32px);letter-spacing:5px;line-height:1;text-shadow:0 0 14px currentColor}.lost{color:#34364d;text-shadow:none}
-canvas.field{display:block;width:100%;border:1px solid currentColor;border-radius:10px;box-shadow:0 0 25px color-mix(in srgb,currentColor 12%,transparent);touch-action:none}
+.arena{position:relative;aspect-ratio:9/7}.arena canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:10px}.hud{pointer-events:none}canvas.field{box-shadow:0 0 25px color-mix(in srgb,currentColor 12%,transparent);touch-action:none;outline:1px solid currentColor}
 .meter{display:flex;align-items:center;gap:6px;margin:3% 1% 0;font:bold 12px monospace;letter-spacing:1px}.meter b{flex:1;transform:skew(-20deg);height:9px;background:#242a41}.meter b.on{background:currentColor;box-shadow:0 0 10px currentColor}
 #vs{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%) rotate(-8deg);font:italic 1000 clamp(16px,2vw,30px) "Arial Black",Arial;color:white;text-shadow:0 2px 10px #000}
 footer{min-height:58px;margin-top:3%;gap:18px;justify-content:center}#action{background:var(--a);color:#041323;border:0;border-radius:2px;transform:skew(-10deg);min-width:240px;height:58px;box-shadow:5px 5px 0 #197b99;font:bold 19px "Yu Gothic UI";letter-spacing:2px}#action:active{transform:translateY(3px) skew(-10deg)}
@@ -39,9 +39,9 @@ footer{min-height:58px;margin-top:3%;gap:18px;justify-content:center}#action{bac
 <header><h1>PULSE<em>//</em><i>DUEL</i></h1>
 <div class="track"><canvas id="wave" width="72" height="32"></canvas><div><span id="title">RANDOM MIX</span><small id="position">全5曲 ・ 144 BPM</small></div></div>
 <div class="tools"><button id="sound" aria-label="音声切替"><svg viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z"/><path id="arc" fill="none" stroke="currentColor" stroke-width="2" d="M15 8Q19 12 15 16 M18 5Q25 12 18 19"/></svg></button><button id="pause" aria-label="一時停止" hidden>Ⅱ</button></div></header>
-<section><article><div class="row"><h2>01　YOU</h2><div class="life"></div></div><canvas class="field" width="1080" height="840"></canvas><div class="meter">GRAZE　<b></b><b></b><b></b><b></b> »</div></article>
-<article><div class="row"><h2>02　CPU</h2><div class="life"></div></div><canvas class="field" width="1080" height="840"></canvas><div class="meter">GRAZE　<b></b><b></b><b></b><b></b> »</div></article><div id="vs">VS</div></section>
-<footer><div id="state" hidden></div><button id="action">▶　バトル開始</button><div class="help"><kbd>W A S D</kbd> / <kbd>方向キー</kbd> / ドラッグで移動　・　3回被弾で負け<br>弾をギリギリで4発避けると、次の拍で相手に弾幕を送る</div></footer>
+<section><article><div class="row"><h2>01　YOU</h2><div class="life"></div></div><div class="arena"><canvas class="field"></canvas><canvas class="hud"></canvas></div><div class="meter">GRAZE　<b></b><b></b><b></b><b></b> »</div></article>
+<article><div class="row"><h2>02　CPU</h2><div class="life"></div></div><div class="arena"><canvas class="field"></canvas><canvas class="hud"></canvas></div><div class="meter">GRAZE　<b></b><b></b><b></b><b></b> »</div></article><div id="vs">VS</div></section>
+<footer><div id="state" hidden></div><button id="action">▶　バトル開始</button><div class="help"><kbd>W A S D</kbd> / <kbd>方向キー</kbd> / ドラッグで移動　・　3回被弾で負け<br>ギリギリで4回避けると相手に弾幕を送る ・ 赤い光は攻撃の予告</div></footer>
 </main>
-<script src="soundtrack.js"></script><script src="music.js"></script><script src="game.js"></script>
+<script src="soundtrack.js"></script><script src="music.js"></script><script src="three.min.js"></script><script src="render.js"></script><script src="game.js"></script>
 </html>
