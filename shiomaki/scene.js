@@ -32,7 +32,7 @@ function block(parent,m,x,y,z,w=1,h=1,d=1,shadow=true){const o=new T.Mesh(box,m)
 const FX=11,FZ=9,X0=-2,Z0=-4; // 塩田のマス
 block(scene,mat(tex(16,noise.sand,60,18)),0,-.62,2,60,1,18,false);          // 浜
 const sea=block(scene,mat(tex(16,(x,y)=>(x+y*3)%13===0?'#7db4ea':noise.water(),70,34)),0,-.85,-24,70,1,34,false);
-block(scene,mat(tex(16,noise.grass,60,8)),0,-.55,14,60,1,8,false);
+block(scene,mat(tex(16,noise.grass,60,40)),0,-.55,30,60,1,40,false);
 const dirt=mat(tex(16,pick('#8a6a48','#7d5f3f','#947350'),1,1));
 for(let x=X0-1;x<=X0+FX;x++)for(const z of [Z0-1,Z0+FZ])block(scene,dirt,x,-.02,z,1,.3,1);
 for(let z=Z0;z<Z0+FZ;z++)block(scene,dirt,X0+FX,-.02,z,1,.3,1);
@@ -126,7 +126,8 @@ function pose(name,d=.11){from=[...cur];to=POSE[name];t0=now;dur=d;pailWater.vis
 const clapNow=()=>{clap=now},shakeNow=()=>{shake=now},cheerNow=()=>{cheer=now};
 const sky=[[0,'#bcdcf2'],[.12,'#9ed4f5'],[.6,'#7fc0f2'],[.82,'#f0b27a'],[1,'#e8825a']].map(([k,c])=>[k,new T.Color(c)]);
 function resize(){const w=innerWidth,h=innerHeight,a=w/h;renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.setSize(w,h,false);camera.aspect=a;
-  const d=Math.max(1,1.5/a);camera.position.set(1+.8*d,7.2*d,18.6*d);camera.lookAt(1.1,1.5,0);camera.updateProjectionMatrix()}
+  // 縦長の画面では、人と まく場所の3つが入る幅まで寄せる
+  const d=Math.max(1,a<1?1.08/a:1.5/a),cx=a<1?0:1;camera.position.set(cx+.8*d,7.2*d,18.6*d);camera.lookAt(cx+.1,1.5,0);scene.fog.near=28+20*(d-1);scene.fog.far=75+20*(d-1);camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 let last=0;
 function render(beat,progress){
