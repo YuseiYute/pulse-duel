@@ -12,7 +12,7 @@ const CUE={
 };
 // 1文字＝1小節。小文字=お手本 S=1回 D=2回 T=3回 U=早まき W=早まき2連 H=3拍目から始めて次の小節頭でまく .=休み
 const CHART=[
-  'ss','SSSSSS',            // 0–16秒  覚える
+  'SSSSSSSS',               // 0–16秒  覚える
   'SSSDSSSD',               // 16–32秒 2回まき
   'SDSDUSU.','H',           // 32–50秒 早まき。48秒で曲が止まり、50秒の一発に合わせる
   '.USUDS','H',             // 50–64秒 もう一度止まって64秒の一発
@@ -32,7 +32,7 @@ function build(chart,practice){
     q.scoop.forEach((b,i)=>{events.push({at:at+b,kind:'scoop',n:i});p.slots[slot(b)]='scoop'});
     q.ready.forEach(b=>{events.push({at:at+b,kind:'ready',n:q.scoop.length});p.slots[slot(b)]='ready'});
     q.hit.forEach((b,j)=>{const n={at:at+b,j,auto,page:p,slot:slot(b),from:at};notes.push(n);p.slots[n.slot]='hit'});
-    let hint='';if(auto)hint=practice?'お手本：よく見て、よく聞いて':'お手本：ちゃぽん・トン・まく！';else if((seen[type]=(seen[type]||0)+1)<=2||practice)hint=FIRST[type];
+    let hint='';if(auto)hint='お手本：よく見て、よく聞いて';else if((seen[type]=(seen[type]||0)+1)<=2||practice)hint=FIRST[type];
     events.push({at:at-.5,kind:'hint',text:hint})};
   const b=bar*4;
   if(c==='.'){if(practice&&STEPS[step])events.push({at:b-.5,kind:'hint',text:STEPS[step++]});return}
