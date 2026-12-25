@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮まき日和</title>
+<link rel="stylesheet" href="font.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#8fc7ee}
+body{--u:clamp(2px,min(.34vw,.5vh),4px);font-family:"ShioDot","MS Gothic",monospace;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none;text-shadow:var(--u) var(--u) 0 #3f3f3f;line-height:1.5}
+canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+#judge{position:fixed;left:0;right:0;top:15%;text-align:center;font-size:calc(var(--u)*16);pointer-events:none;opacity:0}
+#judge.show{animation:pop .5s steps(8) both}
+@keyframes pop{0%{opacity:1;transform:scale(1.35)}20%{transform:scale(1)}75%{opacity:1}100%{opacity:0}}
+#hud{position:fixed;left:0;right:0;bottom:calc(var(--u)*5);display:grid;justify-items:center;pointer-events:none}
+#hint{font-size:calc(var(--u)*8);min-height:1.5em;margin-bottom:calc(var(--u)*3);text-align:center;padding:0 calc(var(--u)*4);background:#0008}
+#hint:empty{visibility:hidden}
+#level{color:#80ff20;font-size:calc(var(--u)*8);line-height:1;margin-bottom:calc(var(--u)*1);text-shadow:var(--u) 0 #000,calc(var(--u)*-1) 0 #000,0 var(--u) #000,0 calc(var(--u)*-1) #000}
+#xp{width:calc(var(--u)*170);height:calc(var(--u)*5);background:#2b2f1c;border:var(--u) solid #000;margin-bottom:calc(var(--u)*2)}
+#xp i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#80ff20 0 calc(var(--u)*8),#5ab914 calc(var(--u)*8) calc(var(--u)*9))}
+#bar{display:flex;border:var(--u) solid #000;background:#000}
+.slot{position:relative;width:calc(var(--u)*21);height:calc(var(--u)*21);background:#8b8b8bcc;border:var(--u) solid;border-color:#373737 #fff #fff #373737;display:grid;place-items:center}
+.slot img{width:calc(var(--u)*16);height:calc(var(--u)*16);image-rendering:pixelated}
+.slot.hit{background:#e0a92e}
+.slot.now::after{content:"";position:absolute;inset:calc(var(--u)*-3);border:calc(var(--u)*2) solid #fff;outline:var(--u) solid #000;z-index:1}
+.panel{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;background:#0006;padding:16px;gap:calc(var(--u)*6)}
+h1{margin:0;font-weight:400;font-size:calc(var(--u)*30);line-height:1.2;color:#fff;text-shadow:calc(var(--u)*1) calc(var(--u)*1) 0 #b9c4c9,calc(var(--u)*2) calc(var(--u)*2) 0 #7d8b92,calc(var(--u)*3) calc(var(--u)*3) 0 #2d3a40}
+.panel p{margin:0;font-size:calc(var(--u)*8)}
+.rule{display:flex;align-items:center;gap:calc(var(--u)*4);font-size:calc(var(--u)*8)}
+.rule img{width:calc(var(--u)*20);height:calc(var(--u)*20);image-rendering:pixelated;display:block;margin:auto}
+button{font:inherit;color:inherit;text-shadow:inherit;font-size:calc(var(--u)*9);width:calc(var(--u)*150);max-width:88vw;height:calc(var(--u)*22);background:#6f6f6f;border:var(--u) solid #000;box-shadow:inset var(--u) var(--u) 0 #aaa,inset calc(var(--u)*-1) calc(var(--u)*-2) 0 #4b4b4b;cursor:pointer}
+button:hover:enabled,button:focus-visible{background:#7887bf;color:#ffffa0;outline:var(--u) solid #fff}
+button:disabled{color:#a0a0a0;cursor:default}
+#rank{font-size:calc(var(--u)*22);color:#ffff55}
+</style>
+<body>
+<canvas id="view"></canvas>
+<div id="judge" aria-live="polite"></div>
+<div id="hud" hidden>
+  <div id="hint"></div>
+  <div id="level">0</div>
+  <div id="xp"><i></i></div>
+  <div id="bar"></div>
+</div>
+<div id="title" class="panel">
+  <h1>潮まき日和</h1>
+  <p>音をよく聞いて、最後の拍で潮をまこう</p>
+  <div class="rule">
+    <span><img data-icon="scoop" alt="">ちゃぽん</span><span>→</span>
+    <span><img data-icon="ready" alt="">トン</span><span>→</span>
+    <span><img data-icon="hit" alt="">まく！</span>
+  </div>
+  <button id="start" disabled>準備しています</button>
+  <p>クリック または Enterキー</p>
+</div>
+<div id="result" class="panel" hidden>
+  <p>今日の塩のできばえは</p>
+  <div id="rank"></div>
+  <p id="comment"></p>
+  <p id="detail"></p>
+  <button id="retry">もう一度まく</button>
+</div>
+<script src="three.min.js"></script>
+<script src="song.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
